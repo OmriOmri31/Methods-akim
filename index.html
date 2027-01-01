@@ -32,13 +32,17 @@
             --ink-muted: #8B949E;
             --ink-faint: #484F58;
             
-            /* Category colors - BOLD and saturated */
-            --cat-movement: #FF6B35;
-            --cat-bonding: #FFD23F;
-            --cat-thinking: #3A86FF;
-            --cat-discussion: #9D4EDD;
-            --cat-teamwork: #06D6A0;
-            --cat-creative: #FF006E;
+            /* Category colors - tuned for WCAG AA text contrast */
+            --cat-movement: #FF6B35; /* orange fill -> dark text */
+            --cat-bonding: #FFD23F;  /* yellow fill -> dark text */
+            --cat-thinking: #1557C0; /* darker blue for white text */
+            --cat-discussion: #7A2FBF; /* darker purple for white text */
+            --cat-teamwork: #06D6A0; /* green fill -> dark text */
+            --cat-creative: #B80057; /* darker pink for white text */
+            --on-yellow: #0D1117;
+            --on-green: #0D1117;
+            --on-orange: #0D1117;
+            --text-on-light-accent: #9A3412; /* dark orange for text on light/white */
             
             /* Accent */
             --accent: #FFD23F;
@@ -125,13 +129,13 @@
             color: var(--ink);
             line-height: 1.6;
             min-height: 100vh;
-            overflow-x: hidden;
+            overflow-x: clip;
             width: 100%;
             max-width: 100vw;
         }
         
         html {
-            overflow-x: hidden;
+            overflow-x: clip;
         }
         
         /* ==========================================================================
@@ -621,12 +625,12 @@
             color: white;
         }
         
-        .filter-pill[data-cat="movement"].active { background: var(--cat-movement); }
-        .filter-pill[data-cat="bonding"].active { background: var(--cat-bonding); color: var(--ground); }
-        .filter-pill[data-cat="thinking"].active { background: var(--cat-thinking); }
-        .filter-pill[data-cat="discussion"].active { background: var(--cat-discussion); }
-        .filter-pill[data-cat="teamwork"].active { background: var(--cat-teamwork); }
-        .filter-pill[data-cat="creative"].active { background: var(--cat-creative); }
+        .filter-pill[data-cat="movement"].active { background: var(--cat-movement); color: var(--on-orange); }
+        .filter-pill[data-cat="bonding"].active { background: var(--cat-bonding); color: var(--on-yellow); }
+        .filter-pill[data-cat="thinking"].active { background: var(--cat-thinking); color: #fff; }
+        .filter-pill[data-cat="discussion"].active { background: var(--cat-discussion); color: #fff; }
+        .filter-pill[data-cat="teamwork"].active { background: var(--cat-teamwork); color: var(--on-green); }
+        .filter-pill[data-cat="creative"].active { background: var(--cat-creative); color: #fff; }
         
         .filter-reset {
             font-family: inherit;
@@ -1806,7 +1810,7 @@
         .suggest-content {
             max-width: 700px;
             margin: 0 auto;
-            background: linear-gradient(135deg, var(--cat-movement), var(--cat-creative));
+            background: var(--cat-movement);
             border-radius: var(--r-lg);
             padding: var(--space-2xl);
             text-align: center;
@@ -1834,7 +1838,7 @@
         .suggest-btn {
             display: inline-flex;
             background: white;
-            color: var(--cat-movement);
+            color: var(--text-on-light-accent);
             font-weight: 700;
             box-shadow: 0 4px 0 0 rgba(0,0,0,0.2);
         }
@@ -2116,13 +2120,450 @@
         /* Hidden */
         .hidden { display: none !important; }
         
+
+        /* ========== FIX PASS 4: layout, contrast, a11y, play ========== */
+        .page-subtitle-hero {
+            font-size: var(--text-h2);
+            font-weight: 800;
+            color: var(--ink);
+            margin: 0;
+        }
+        
+        .search-box { position: relative; }
+        .search-clear-btn {
+            position: absolute;
+            inset-inline-end: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: var(--ground-raised);
+            color: var(--ink);
+            font-size: var(--text-micro);
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .search-clear-btn.hidden { display: none; }
+        .search-box:has(.search-clear-btn:not(.hidden)) .search-input {
+            padding-inline-end: 64px;
+        }
+        
+        .topic-breakdown-btn {
+            white-space: nowrap;
+            font-size: var(--text-micro);
+            min-height: 36px;
+        }
+        
+        /* Sticky toolbar solid */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: var(--ground);
+            border-bottom: 1px solid var(--ink-faint);
+            backdrop-filter: none;
+        }
+        body.nav-hidden .toolbar { top: 0; }
+        
+        /* Fixed bottom action bar */
+        .bottom-action-bar {
+            position: fixed;
+            bottom: 0;
+            inset-inline: 0;
+            z-index: 120;
+            display: flex;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+            background: color-mix(in srgb, var(--ground) 92%, transparent);
+            border-top: 1px solid var(--ink-faint);
+            backdrop-filter: blur(10px);
+        }
+        .bottom-action-btn {
+            flex: 1;
+            min-height: 44px;
+            font-size: var(--text-label);
+        }
+        .cards-section, .cards-grid, main, .suggest-banner {
+            padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+        }
+        .session-fab {
+            bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+            inset-inline-end: auto !important;
+            inset-inline-start: var(--space-base);
+        }
+        .scroll-top-btn {
+            position: fixed;
+            bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            inset-inline-end: var(--space-base);
+            z-index: 121;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: var(--cat-thinking);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--t-normal) var(--ease-out), transform var(--t-fast) var(--ease-out);
+            box-shadow: 0 4px 0 0 rgba(0,0,0,0.25);
+        }
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        /* Contrast: yellow/green/orange fills use near-black text */
+        .btn-primary,
+        .btn-cat-bonding,
+        .filter-pill[data-cat="bonding"].active,
+        .filter-pill[data-cat="movement"].active,
+        .filter-pill[data-cat="teamwork"].active,
+        .card-btn-primary,
+        .game-card[data-cat="bonding"] .card-btn-primary,
+        .game-card[data-cat="movement"] .card-btn-primary,
+        .game-card[data-cat="teamwork"] .card-btn-primary,
+        .random-count-btn.active,
+        .session-fab,
+        .creativity-tool.active,
+        .circle-tab.active,
+        .dealt-card-category.cat-bonding,
+        .dealt-card-category.cat-movement,
+        .dealt-card-category.cat-teamwork {
+            color: var(--on-yellow) !important;
+        }
+        .game-card[data-cat="bonding"] .card-btn-primary,
+        .btn-primary {
+            color: var(--on-yellow) !important;
+        }
+        .card-tag[data-tag="bonding"],
+        .card-tag[data-tag="movement"],
+        .card-tag[data-tag="teamwork"] {
+            color: var(--on-yellow) !important;
+        }
+        .card-tag[data-tag="thinking"],
+        .card-tag[data-tag="discussion"],
+        .card-tag[data-tag="creative"] {
+            color: #fff !important;
+        }
+        
+        /* Card tags: filled with category color, proper text */
+        .card-tag {
+            background: var(--tag-color);
+            border: none;
+            font-size: 12px;
+            padding: 4px 8px;
+        }
+        .card-tag[data-tag="movement"] { --tag-color: var(--cat-movement); }
+        .card-tag[data-tag="bonding"] { --tag-color: var(--cat-bonding); }
+        .card-tag[data-tag="thinking"] { --tag-color: var(--cat-thinking); }
+        .card-tag[data-tag="discussion"] { --tag-color: var(--cat-discussion); }
+        .card-tag[data-tag="teamwork"] { --tag-color: var(--cat-teamwork); }
+        .card-tag[data-tag="creative"] { --tag-color: var(--cat-creative); }
+        
+        /* Category icon squares that are yellow etc need dark icons - handled by text color on badges */
+        
+        /* Modal body scroll lock + detail layout */
+        body.modal-open {
+            overflow: hidden !important;
+            overscroll-behavior: none;
+            touch-action: none;
+        }
+        .modal {
+            max-height: min(90dvh, calc(100dvh - 24px));
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        @media (max-width: 768px) {
+            .modal {
+                max-height: 100dvh;
+                height: 100dvh;
+                width: 100%;
+                max-width: 100%;
+                top: 0;
+                left: 0;
+                transform: none;
+                border-radius: 0;
+            }
+            .modal.open {
+                transform: none;
+            }
+        }
+        .modal-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        .detail-modal {
+            max-width: 700px;
+        }
+        .detail-modal.expanded {
+            max-width: min(1100px, calc(100vw - 24px));
+        }
+        .detail-split {
+            display: flex;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .detail-main {
+            flex: 1;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        .detail-main .modal-body {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+        .detail-actions {
+            flex-shrink: 0;
+            position: relative;
+            z-index: 5;
+            background: var(--ground-card);
+        }
+        .detail-creativity {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .detail-creativity .creativity-tools {
+            flex-shrink: 0;
+        }
+        .detail-creativity .creativity-workbench {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        @media (max-width: 1024px) {
+            .detail-modal.expanded .detail-split {
+                flex-direction: column;
+            }
+            .detail-creativity {
+                width: 100% !important;
+                max-height: 55vh;
+                border-inline-start: none !important;
+                border-top: 1px solid var(--ink-faint);
+                position: sticky;
+                bottom: 0;
+                background: var(--ground-raised);
+                z-index: 6;
+            }
+            .detail-main {
+                max-height: 45vh;
+            }
+        }
+        @media (min-width: 1025px) {
+            .detail-creativity {
+                width: 380px;
+                max-height: none;
+            }
+            .creativity-tools {
+                position: sticky;
+                top: 0;
+                background: var(--ground-raised);
+                z-index: 2;
+            }
+        }
+        
+        /* Filter pills edge fade on phone */
+        .filter-pills-wrap {
+            position: relative;
+        }
+        @media (max-width: 768px) {
+            .filter-pills {
+                mask-image: linear-gradient(to left, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+                -webkit-mask-image: linear-gradient(to left, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+            }
+        }
+        
+        /* Cards redesign */
+        .game-card {
+            cursor: pointer;
+            min-height: 280px;
+        }
+        .card-example {
+            font-style: italic;
+            border: none;
+            background: transparent;
+            padding-inline-start: var(--space-md);
+            border-inline-start: 3px solid var(--card-color, var(--accent));
+        }
+        .card-example-label { display: none; }
+        .card-actions {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+        .card-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding-inline: 12px;
+            width: auto;
+            min-height: 40px;
+        }
+        .card-btn-label { font-size: var(--text-micro); font-weight: 700; }
+        .card-btn-primary { display: none; } /* whole card opens details */
+        .card-share-btn, .card-ai-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--r-sm);
+            border: 2px solid var(--ink-faint);
+            background: var(--ground-raised);
+            color: var(--ink-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .card-ai-btn:hover { color: var(--cat-discussion); border-color: var(--cat-discussion); }
+        .card-share-btn:hover { color: var(--cat-thinking); border-color: var(--cat-thinking); }
+        
+        /* Dealt card buttons single line */
+        .dealt-card-actions {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+        .dealt-card-actions .btn {
+            flex: 1;
+            white-space: nowrap;
+            font-size: var(--text-micro);
+            padding: 10px 8px;
+            min-height: 44px;
+        }
+        .dealt-example {
+            font-size: var(--text-small, 14px);
+            color: var(--ink-muted);
+            margin: var(--space-sm) 0 var(--space-md);
+            padding: var(--space-sm) var(--space-md);
+            border-inline-start: 3px solid var(--detail-color, var(--accent));
+            font-style: italic;
+        }
+        
+        /* Dealt flip faces */
+        .dealt-card-front {
+            background: var(--accent);
+            color: var(--on-yellow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+            padding: var(--space-xl);
+            text-align: center;
+        }
+        .dealt-front-cat {
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .dealt-front-title {
+            font-size: var(--text-h1);
+            font-weight: 900;
+            line-height: 1.15;
+        }
+        .dealt-front-hint {
+            opacity: 0.7;
+            font-size: var(--text-label);
+        }
+        
+        /* Random recipe strip */
+        .random-recipe {
+            margin-top: var(--space-lg);
+            padding: var(--space-lg);
+            background: var(--ground-raised);
+            border-radius: var(--r-md);
+            border: 2px solid var(--ink-faint);
+        }
+        .random-recipe-title {
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+        }
+        .random-recipe-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+        .random-recipe-chip {
+            background: var(--ground-card);
+            border: 1px solid var(--ink-faint);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: var(--text-micro);
+            font-weight: 700;
+        }
+        .random-body {
+            padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+        }
+        .random-footer {
+            position: sticky;
+            bottom: 0;
+            z-index: 3;
+        }
+        @media (max-width: 600px) {
+            .random-cards { padding-bottom: var(--space-lg); }
+            .random-card:last-child { margin-bottom: var(--space-xl); }
+        }
+        
+        /* Circle draw panel: flat color, no purple-pink gradient */
+        .circle-question, .circle-random-view .btn-primary, #circleRandom {
+            background: var(--cat-movement) !important;
+            color: var(--on-orange) !important;
+            box-shadow: 0 4px 0 0 #c24f22 !important;
+        }
+        
+        /* CLS reservation */
+        #cardsGrid {
+            min-height: 1200px;
+        }
+        .suggest-banner {
+            min-height: 220px;
+        }
+        
+        /* AI breakdown modal bits */
+        .ai-breakdown-modal .ai-loading { display:none; padding: var(--space-xl); justify-content:center; }
+        .ai-breakdown-modal .ai-loading.visible { display:flex; }
+        .ai-spinner {
+            width: 32px; height: 32px; border-radius: 50%;
+            border: 3px solid var(--ink-faint); border-top-color: var(--cat-thinking);
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .workbench-prompt { color: var(--text-on-light-accent); }
+        .light .workbench-prompt { color: var(--text-on-light-accent); }
+        .random-lock { color: var(--text-on-light-accent); }
+        
+        body.modal-open .bottom-action-bar,
+        body.modal-open .session-fab,
+        body.modal-open .scroll-top-btn { visibility: hidden; }
+
     </style>
 </head>
 <body>
     <!-- ========== HEADER ========== -->
     <header class="header">
         <a href="#" class="logo">
-            <img src="logo.png" alt="לוגו אקים כפר סבא" class="logo-img">
+            <picture>
+                <source type="image/webp" srcset="logo-sm.webp 1x, logo-lg.webp 2x">
+                <img src="logo-sm.png" alt="לוגו אקים כפר סבא" class="logo-img" width="56" height="56" decoding="async">
+            </picture>
             <span class="logo-text">ספריית מתודות</span>
         </a>
         <nav class="nav-actions">
@@ -2154,18 +2595,18 @@
     
     <!-- ========== PAGE HEADER ========== -->
     <section class="page-header">
-        <h1 class="page-title">ספריית מתודות</h1>
-        <p class="page-subtitle">71 קלפי משחק למדריכים - שלוף, הפוך, שחק!</p>
+        <p class="page-subtitle page-subtitle-hero">71 קלפי משחק למדריכים - שלוף, הפוך, שחק!</p>
     </section>
     
     <!-- ========== TOOLBAR ========== -->
     <div class="toolbar" id="toolbar">
         <div class="toolbar-inner">
-            <div class="search-box">
-                <svg class="icon search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input type="text" id="searchInput" class="search-input" placeholder="חפש מתודה...">
+                        <div class="search-box">
+                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="search" id="searchInput" class="search-input" placeholder="חפש מתודה..." aria-label="חיפוש מתודות">
+                <button type="button" id="searchClearBtn" class="search-clear-btn hidden" aria-label="נקה חיפוש">נקה</button>
             </div>
-            <div class="filter-pills" id="filterPills">
+            <div class="filter-pills-wrap"><div class="filter-pills" id="filterPills">
                 <button class="filter-pill" data-cat="movement">🏃 תנועה</button>
                 <button class="filter-pill" data-cat="bonding">🤝 קשר</button>
                 <button class="filter-pill" data-cat="thinking">🧠 חשיבה</button>
@@ -2173,8 +2614,12 @@
                 <button class="filter-pill" data-cat="teamwork">👥 צוות</button>
                 <button class="filter-pill" data-cat="creative">🎨 יצירה</button>
                 <button class="filter-reset" id="resetFilters">איפוס</button>
-            </div>
+            </div></div>
             <div class="toolbar-count" id="toolbarCount">מציג 71 מתודות</div>
+            <button id="topicBreakdownBtn" class="btn btn-ghost topic-breakdown-btn" type="button">
+                <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                פרק את נושא הפעילות לרכיבים
+            </button>
         </div>
     </div>
     
@@ -2182,16 +2627,7 @@
     <section class="cards-section" id="cards">
         <div class="section-header">
             <h2 class="section-title">כל הקלפים</h2>
-            <div class="section-actions">
-                <button id="dealBtn" class="btn btn-primary">
-                    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                    הגרל מתודה
-                </button>
-                <button id="randomBtn" class="btn btn-secondary">
-                    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                    שילוב מתודות
-                </button>
-            </div>
+                        <!-- deal/random moved to fixed bottom action bar -->
         </div>
         <div class="cards-grid" id="cardsGrid"></div>
     </section>
@@ -2210,6 +2646,22 @@
         <p class="footer-text">נבנה באהבה <span class="footer-heart">❤️</span> עבור מדריכי אקים כפר סבא</p>
     </footer>
     
+    <!-- ========== FIXED BOTTOM ACTION BAR ========== -->
+    <div class="bottom-action-bar" id="bottomActionBar">
+        <button id="dealBtn" class="btn btn-primary bottom-action-btn">
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            הגרל מתודה
+        </button>
+        <button id="randomBtn" class="btn btn-secondary bottom-action-btn">
+            <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            שילוב מתודות
+        </button>
+    </div>
+    
+    <button id="scrollToTopBtn" class="scroll-top-btn" title="חזור למעלה" aria-label="חזור למעלה">
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+    </button>
+
     <!-- ========== SESSION FAB ========== -->
     <button class="session-fab" id="sessionFab" title="הפעילות שלי" aria-label="הפעילות שלי">
         <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
@@ -2402,16 +2854,18 @@
                 </div>
                 <div class="dealt-card" id="dealtCard">
                     <div class="dealt-card-inner">
-                        <div class="dealt-card-front"></div>
+                        <div class="dealt-card-front" id="dealtCardFront">
+                            <div class="dealt-front-cat" id="dealtFrontCat"></div>
+                            <div class="dealt-front-title" id="dealtFrontTitle"></div>
+                            <div class="dealt-front-hint">הקליקו להפוך ←</div>
+                        </div>
                         <div class="dealt-card-back" id="dealtCardBack">
                             <span class="dealt-card-category" id="dealtCategory"></span>
                             <h2 class="dealt-card-title" id="dealtTitle"></h2>
                             <p class="dealt-card-desc" id="dealtDesc"></p>
+                            <div class="dealt-example" id="dealtExample"></div>
                             <div class="dealt-card-actions">
-                                <button class="btn btn-secondary" id="dealtAgain">
-                                    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                                    עוד קלף
-                                </button>
+                                <button class="btn btn-secondary" id="dealtAgain">עוד קלף</button>
                                 <button class="btn btn-primary" id="dealtDetails">פרטים מלאים</button>
                             </div>
                         </div>
@@ -2436,12 +2890,41 @@
                 <button class="random-count-btn" data-count="3">3 מתודות</button>
             </div>
             <div class="random-cards" id="randomCards"></div>
+            <div class="random-recipe" id="randomRecipe">
+                <div class="random-recipe-title">מתכון שילוב</div>
+                <div class="random-recipe-list" id="randomRecipeList"></div>
+                <button class="btn btn-primary" id="randomAddAll" style="width:100%">הוסף לפעילות</button>
+            </div>
         </div>
         <div class="random-footer">
             <button class="btn btn-primary btn-lg" id="randomReroll">
                 <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 הגרל מחדש
             </button>
+        </div>
+    </div>
+    
+    <!-- AI Breakdown Modal -->
+    <div class="modal-backdrop" id="aiBackdrop"></div>
+    <div class="modal ai-breakdown-modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+        <div class="modal-header">
+            <h2 class="modal-title" id="aiModalTitle">פירוק לרכיבים</h2>
+            <button class="modal-close" id="aiClose" aria-label="סגור">
+                <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="ai-input-group" id="aiTopicGroup">
+                <label class="ai-label" for="aiTopic">נושא הפעילות</label>
+                <input type="text" id="aiTopic" class="search-input" placeholder="למשל: יום הזיכרון, חברות, בטיחות...">
+            </div>
+            <p id="aiMethodLabel" class="tutorial-intro hidden"></p>
+            <button class="btn btn-primary" id="aiGenerate" style="width:100%;margin-top:var(--space-md)">פרק לרכיבים</button>
+            <div class="ai-loading" id="aiLoading"><div class="ai-spinner"></div></div>
+            <div id="aiResult" class="detail-example" style="margin-top:var(--space-lg);display:none;white-space:pre-wrap"></div>
+        </div>
+        <div class="modal-footer" id="aiFooter" style="display:none">
+            <button class="btn btn-secondary" id="aiAddSession" style="width:100%">הוסף לפעילות</button>
         </div>
     </div>
     
@@ -2727,22 +3210,83 @@
     // Modal helpers
     // ==========================================================================
     
-    function openModal(name) {
-        $(name + 'Backdrop').classList.add('open');
-        $(name + 'Modal').classList.add('open');
+    let activeModal = null;
+    let modalOpener = null;
+    const modalFocusPrev = new Map();
+    
+    function getFocusable(container) {
+        return [...container.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])')]
+            .filter(el => !el.hasAttribute('disabled') && el.offsetParent !== null);
+    }
+    
+    function openModal(name, opener) {
+        const modal = $(name + 'Modal');
+        const backdrop = $(name + 'Backdrop');
+        if (!modal || !backdrop) return;
+        modalOpener = opener || document.activeElement;
+        modalFocusPrev.set(name, modalOpener);
+        backdrop.classList.add('open');
+        modal.classList.add('open');
+        document.body.classList.add('modal-open');
         document.body.style.overflow = 'hidden';
+        activeModal = name;
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        const focusables = getFocusable(modal);
+        (focusables[0] || modal).focus({ preventScroll: true });
     }
     
     function closeModal(name) {
-        $(name + 'Backdrop').classList.remove('open');
-        $(name + 'Modal').classList.remove('open');
-        document.body.style.overflow = '';
+        const modal = $(name + 'Modal');
+        const backdrop = $(name + 'Backdrop');
+        if (!modal || !backdrop) return;
+        backdrop.classList.remove('open');
+        modal.classList.remove('open');
+        if (name === 'detail') {
+            toggleCreativityPanel(false);
+        }
+        const stillOpen = $$('.modal.open').length > 0;
+        if (!stillOpen) {
+            document.body.classList.remove('modal-open');
+            document.body.style.overflow = '';
+            activeModal = null;
+        } else {
+            activeModal = $$('.modal.open')[0]?.id?.replace(/Modal$/, '') || null;
+        }
+        const opener = modalFocusPrev.get(name);
+        if (opener && typeof opener.focus === 'function') {
+            opener.focus({ preventScroll: true });
+        }
     }
     
     function setupModalClose(name) {
-        $(name + 'Close').addEventListener('click', () => closeModal(name));
-        $(name + 'Backdrop').addEventListener('click', () => closeModal(name));
+        const closeBtn = $(name + 'Close');
+        if (closeBtn) closeBtn.addEventListener('click', () => closeModal(name));
+        const backdrop = $(name + 'Backdrop');
+        if (backdrop) backdrop.addEventListener('click', () => closeModal(name));
     }
+    
+    document.addEventListener('keydown', (e) => {
+        if (!activeModal) return;
+        const modal = $(activeModal + 'Modal');
+        if (!modal || !modal.classList.contains('open')) return;
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            closeModal(activeModal);
+            return;
+        }
+        if (e.key === 'Tab') {
+            const focusables = getFocusable(modal);
+            if (!focusables.length) { e.preventDefault(); return; }
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault(); last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault(); first.focus();
+            }
+        }
+    });
     
     // ==========================================================================
     // Deal Card Animation
@@ -2762,12 +3306,15 @@
         currentDeal = methodsData[Math.floor(Math.random() * methodsData.length)];
         const mainCat = currentDeal.tags[0];
         
-        // Setup dealt card content
+        // Setup dealt card content (front = name/category, back = rules/example)
         const catEl = $('dealtCategory');
         catEl.innerHTML = catIcons[mainCat] + ' ' + catNames[mainCat];
         catEl.className = 'dealt-card-category cat-' + mainCat;
+        $('dealtFrontCat').textContent = catIcons[mainCat] + ' ' + catNames[mainCat];
+        $('dealtFrontTitle').textContent = currentDeal.title;
         $('dealtTitle').textContent = currentDeal.title;
         $('dealtDesc').textContent = currentDeal.desc;
+        if ($('dealtExample')) $('dealtExample').textContent = currentDeal.ex;
         
         // Set colors
         const cardBack = $('dealtCardBack');
@@ -2798,7 +3345,7 @@
         
         $('dealBtn').addEventListener('click', () => {
             resetDeal();
-            openModal('deal');
+            openModal('deal', $('dealBtn'));
         });
         
         setupModalClose('deal');
@@ -2848,8 +3395,9 @@
         
         grid.innerHTML = filtered.map(m => {
             const mainCat = getMainCategory(m.tags);
+            const quote = m.ex.length > 110 ? m.ex.substring(0, 110) + '…' : m.ex;
             return `
-                <article class="game-card" data-cat="${mainCat}" data-title="${m.title}">
+                <article class="game-card" data-cat="${mainCat}" data-title="${m.title}" tabindex="0" role="button" aria-label="פתח פרטים ל${m.title}">
                     <div class="card-strip"></div>
                     <div class="card-content">
                         <div class="card-header">
@@ -2862,16 +3410,17 @@
                             </div>
                         </div>
                         <p class="card-desc">${m.desc}</p>
-                        <div class="card-example">
-                            <span class="card-example-label">דוגמה:</span>
-                            ${m.ex.substring(0, 100)}${m.ex.length > 100 ? '...' : ''}
-                        </div>
+                        <blockquote class="card-example">“${quote}”</blockquote>
                         <div class="card-actions">
                             <button class="card-btn card-btn-secondary add-session-btn" data-title="${m.title}" aria-label="הוסף לפעילות">
                                 <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                <span class="card-btn-label">הוסף</span>
                             </button>
-                            <button class="card-btn card-btn-primary open-detail-btn" data-title="${m.title}">
-                                פרטים מלאים
+                            <button class="card-ai-btn" data-title="${m.title}" title="פירוק המתודה" aria-label="פירוק המתודה">
+                                <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                            </button>
+                            <button class="card-share-btn" data-title="${m.title}" title="שתף מתודה" aria-label="שתף מתודה">
+                                <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                             </button>
                         </div>
                     </div>
@@ -2879,35 +3428,50 @@
             `;
         }).join('');
         
-        // Event listeners
-        grid.querySelectorAll('.open-detail-btn').forEach(btn => {
-            btn.addEventListener('click', e => {
-                e.stopPropagation();
-                const m = methodsData.find(x => x.title === btn.dataset.title);
-                if (m) openDetailModal(m);
-            });
-        });
-        
         grid.querySelectorAll('.add-session-btn').forEach(btn => {
             btn.addEventListener('click', e => {
                 e.stopPropagation();
                 addToSession(btn.dataset.title);
             });
         });
-        
-        grid.querySelectorAll('.game-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const m = methodsData.find(x => x.title === card.dataset.title);
-                if (m) openDetailModal(m);
+        grid.querySelectorAll('.card-share-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                handleShare(btn.dataset.title);
             });
         });
+        grid.querySelectorAll('.card-ai-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                openMethodBreakdown(btn.dataset.title, btn);
+            });
+        });
+        grid.querySelectorAll('.game-card').forEach(card => {
+            const open = () => {
+                const m = methodsData.find(x => x.title === card.dataset.title);
+                if (m) openDetailModal(m, card);
+            };
+            card.addEventListener('click', open);
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+            });
+        });
+    }
+    
+    function handleShare(title) {
+        const m = methodsData.find(x => x.title === title);
+        if (!m) return;
+        const textToCopy = `*${m.title}*\n${m.desc}\n\n💡 לדוגמה: ${m.ex}`;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            showToast('המתודה הועתקה. אפשר להדביק בוואטסאפ!');
+        }).catch(() => showToast('שגיאה בהעתקה'));
     }
     
     // ==========================================================================
     // Detail Modal
     // ==========================================================================
     
-    function openDetailModal(m) {
+    function openDetailModal(m, opener) {
         currentMethod = m;
         const mainCat = getMainCategory(m.tags);
         
@@ -2934,7 +3498,7 @@
         }).join('');
         
         $('detailModal').style.setProperty('--detail-color', `var(--cat-${mainCat})`);
-        openModal('detail');
+        openModal('detail', opener);
     }
     
     function setupDetailModal() {
@@ -3128,7 +3692,7 @@
     function setupSession() {
         $('sessionFab').addEventListener('click', () => {
             renderSessionList();
-            openModal('session');
+            openModal('session', $('sessionFab'));
         });
         
         setupModalClose('session');
@@ -3156,7 +3720,7 @@
     function setupSongs() {
         $('songsBtn').addEventListener('click', () => {
             renderSongsList();
-            openModal('songs');
+            openModal('songs', $('songsBtn'));
         });
         
         setupModalClose('songs');
@@ -3216,7 +3780,7 @@
     // ==========================================================================
     
     function setupCircle() {
-        $('circleBtn').addEventListener('click', () => openModal('circle'));
+        $('circleBtn').addEventListener('click', () => openModal('circle', $('circleBtn')));
         setupModalClose('circle');
         
         $('circleRandom').addEventListener('click', () => {
@@ -3270,7 +3834,7 @@
     // ==========================================================================
     
     function setupTutorial() {
-        $('tutorialBtn').addEventListener('click', () => openModal('tutorial'));
+        $('tutorialBtn').addEventListener('click', () => openModal('tutorial', $('tutorialBtn')));
         setupModalClose('tutorial');
         $('tutorialStart').addEventListener('click', () => closeModal('tutorial'));
     }
@@ -3288,12 +3852,21 @@
             randomSelection = [null, null, null];
             updateCountToggle();
             rollRandom();
-            openModal('random');
+            openModal('random', $('randomBtn'));
         });
         
         setupModalClose('random');
         
         $('randomReroll').addEventListener('click', rollRandom);
+        
+        const addAll = $('randomAddAll');
+        if (addAll) {
+            addAll.addEventListener('click', () => {
+                const active = randomSelection.slice(0, randomCount).filter(Boolean);
+                active.forEach(m => addToSession(m.title));
+                showToast(active.length ? 'השילוב נוסף לפעילות!' : 'אין מתודות להוספה');
+            });
+        }
         
         // Count toggle buttons
         $$('.random-count-btn').forEach(btn => {
@@ -3369,6 +3942,12 @@
                 }
             });
         });
+        
+        const active = randomSelection.slice(0, randomCount).filter(Boolean);
+        const recipeList = $('randomRecipeList');
+        if (recipeList) {
+            recipeList.innerHTML = active.map(m => `<span class="random-recipe-chip">${m.title}</span>`).join('');
+        }
     }
     
     // ==========================================================================
@@ -3420,18 +3999,33 @@
     
     function setupLogo() {
         const logo = document.querySelector('.logo');
+        const img = logo.querySelector('.logo-img');
+        
+        const setEnlarged = (on) => {
+            logo.classList.toggle('enlarged', on);
+            if (!img) return;
+            if (on) {
+                img.src = 'logo-lg.png';
+                img.width = 196;
+                img.height = 196;
+            } else {
+                img.src = 'logo-sm.png';
+                img.width = 56;
+                img.height = 56;
+            }
+        };
         
         logo.addEventListener('click', (e) => {
             if (window.innerWidth < 768) {
                 e.preventDefault();
                 e.stopPropagation();
-                logo.classList.toggle('enlarged');
+                setEnlarged(!logo.classList.contains('enlarged'));
             }
         });
         
         document.addEventListener('click', (e) => {
             if (window.innerWidth < 768 && !logo.contains(e.target)) {
-                logo.classList.remove('enlarged');
+                setEnlarged(false);
             }
         });
     }
@@ -3440,6 +4034,124 @@
     // Init
     // ==========================================================================
     
+    // ==========================================================================
+    // AI Breakdown (topic + per-method)
+    // ==========================================================================
+    
+    let currentAiType = 'topic';
+    let currentAiQuery = '';
+    
+    function setupAIBreakdown() {
+        setupModalClose('ai');
+        const topicBtn = $('topicBreakdownBtn');
+        if (topicBtn) {
+            topicBtn.addEventListener('click', () => {
+                currentAiType = 'topic';
+                $('aiTopicGroup').classList.remove('hidden');
+                $('aiMethodLabel').classList.add('hidden');
+                $('aiTopic').value = '';
+                $('aiResult').style.display = 'none';
+                $('aiFooter').style.display = 'none';
+                $('aiGenerate').style.display = '';
+                openModal('ai', topicBtn);
+            });
+        }
+        $('aiGenerate').addEventListener('click', () => {
+            if (currentAiType === 'topic') {
+                const topic = $('aiTopic').value.trim();
+                if (!topic) { showToast('נא להזין נושא'); return; }
+                currentAiQuery = topic;
+                fetchAiBreakdown('topic', topic);
+            } else {
+                fetchAiBreakdown('method', currentAiQuery);
+            }
+        });
+        $('aiAddSession').addEventListener('click', () => {
+            const text = $('aiResult').textContent;
+            if (!text) return;
+            const title = currentAiType === 'method' ? ('[פירוק] ' + currentAiQuery) : ('[נושא] ' + currentAiQuery);
+            sessionItems.set(title, { title, desc: text.substring(0, 200) + '...' });
+            updateSessionBadge();
+            showToast('נוסף לפעילות!');
+        });
+    }
+    
+    function openMethodBreakdown(title, opener) {
+        const m = methodsData.find(x => x.title === title);
+        if (!m) return;
+        currentAiType = 'method';
+        currentAiQuery = title;
+        currentMethod = m;
+        $('aiTopicGroup').classList.add('hidden');
+        $('aiMethodLabel').classList.remove('hidden');
+        $('aiMethodLabel').textContent = 'פירוק המתודה: ' + title;
+        $('aiResult').style.display = 'none';
+        $('aiFooter').style.display = 'none';
+        $('aiGenerate').style.display = 'none';
+        openModal('ai', opener);
+        // Prefer local components first (same as main), then allow regenerate via API if needed
+        if (m.components) {
+            showAiResult(m.components);
+        } else {
+            fetchAiBreakdown('method', title);
+        }
+        // Show regenerate as generate button
+        $('aiGenerate').textContent = 'רענן פירוק AI';
+        $('aiGenerate').style.display = '';
+    }
+    
+    async function fetchAiBreakdown(type, query) {
+        $('aiLoading').classList.add('visible');
+        $('aiResult').style.display = 'none';
+        $('aiFooter').style.display = 'none';
+        try {
+            const response = await fetch('/.netlify/functions/breakdown', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type, query })
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'API error');
+            showAiResult(data.result || data.text || 'לא התקבלה תשובה');
+        } catch (err) {
+            showAiResult('שגיאה: לא הצלחנו לגשת ל-AI כרגע. נסו שוב מאוחר יותר.');
+        } finally {
+            $('aiLoading').classList.remove('visible');
+        }
+    }
+    
+    function showAiResult(text) {
+        $('aiLoading').classList.remove('visible');
+        $('aiResult').style.display = 'block';
+        $('aiResult').textContent = text;
+        $('aiFooter').style.display = '';
+    }
+    
+    function setupSearchClear() {
+        const input = $('searchInput');
+        const clearBtn = $('searchClearBtn');
+        if (!input || !clearBtn) return;
+        const sync = () => clearBtn.classList.toggle('hidden', !input.value.trim());
+        input.addEventListener('input', () => { sync(); });
+        clearBtn.addEventListener('click', () => {
+            input.value = '';
+            searchQuery = '';
+            sync();
+            renderCards();
+            input.focus();
+        });
+        sync();
+    }
+    
+    function setupScrollTop() {
+        const btn = $('scrollToTopBtn');
+        if (!btn) return;
+        window.addEventListener('scroll', () => {
+            btn.classList.toggle('visible', window.scrollY > 400);
+        }, { passive: true });
+        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         setupDealZone();
         setupFilters();
@@ -3452,6 +4164,9 @@
         setupTheme();
         setupScroll();
         setupLogo();
+        setupAIBreakdown();
+        setupSearchClear();
+        setupScrollTop();
         renderCards();
         updateSessionBadge();
     });

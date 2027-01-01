@@ -308,14 +308,17 @@
             letter-spacing: 0.05em;
             padding: var(--space-xs) var(--space-md);
             border-radius: 100px;
-            color: white;
             align-self: flex-start;
             margin-bottom: var(--space-base);
         }
         
-        .dealt-card-category.cat-bonding {
-            color: var(--ground);
-        }
+        /* Category background colors with proper contrast */
+        .dealt-card-category.cat-movement { background: var(--cat-movement); color: white; }
+        .dealt-card-category.cat-bonding { background: var(--cat-bonding); color: var(--ground); }
+        .dealt-card-category.cat-thinking { background: var(--cat-thinking); color: white; }
+        .dealt-card-category.cat-discussion { background: var(--cat-discussion); color: white; }
+        .dealt-card-category.cat-teamwork { background: var(--cat-teamwork); color: var(--ground); }
+        .dealt-card-category.cat-creative { background: var(--cat-creative); color: white; }
         
         .dealt-card-title {
             font-size: var(--text-h2);
@@ -462,7 +465,9 @@
             text-decoration: none;
             color: var(--ink);
             cursor: pointer;
-            transition: transform var(--t-fast) var(--ease-bounce);
+            transform-origin: top right;
+            transition: transform var(--t-slow) var(--ease-bounce);
+            z-index: 50;
         }
         
         .logo-img {
@@ -471,6 +476,8 @@
             border-radius: 50%;
             object-fit: cover;
             box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: transform var(--t-slow) var(--ease-bounce);
+            transform-origin: top right;
         }
         
         @media (min-width: 769px) {
@@ -478,15 +485,30 @@
                 width: 56px;
                 height: 56px;
             }
+            
+            /* Desktop: hover to enlarge */
+            .logo:hover .logo-img {
+                transform: scale(2.7);
+            }
+        }
+        
+        /* Mobile: tap to enlarge to huge size like main */
+        .logo.enlarged {
+            z-index: 200;
         }
         
         .logo.enlarged .logo-img {
-            transform: scale(2.5);
-            transform-origin: top right;
+            transform: scale(3.5);
         }
         
-        .logo.enlarged {
-            z-index: 200;
+        @media (prefers-reduced-motion: reduce) {
+            .logo-img {
+                transition: none;
+            }
+            .logo.enlarged .logo-img,
+            .logo:hover .logo-img {
+                transform: scale(1.5);
+            }
         }
         
         .logo-text {
@@ -1599,16 +1621,52 @@
            RANDOM COMBINER
            ========================================================================== */
         
+        /* Random Modal - full height with sticky footer */
+        .random-modal {
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+        
+        .random-body {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 0;
+        }
+        
+        .random-footer {
+            position: sticky;
+            bottom: 0;
+            background: var(--ground-card);
+            padding: var(--space-lg);
+            border-top: 1px solid var(--ink-faint);
+            padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+        }
+        
+        .random-footer .btn {
+            width: 100%;
+        }
+        
         .random-cards {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: var(--space-md);
-            margin-bottom: var(--space-lg);
         }
         
         @media (max-width: 600px) {
+            .random-modal {
+                max-height: 100vh;
+                height: 100vh;
+                border-radius: 0;
+            }
+            
             .random-cards {
                 grid-template-columns: 1fr;
+            }
+            
+            .random-footer {
+                padding-bottom: calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
             }
         }
         
@@ -1712,6 +1770,72 @@
         .tutorial-content p {
             color: var(--ink-muted);
             line-height: 1.6;
+        }
+        
+        /* ==========================================================================
+           SUGGEST BANNER
+           ========================================================================== */
+        
+        .suggest-banner {
+            padding: var(--space-xl);
+            margin: var(--space-2xl) var(--space-xl);
+        }
+        
+        .suggest-content {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--cat-movement), var(--cat-creative));
+            border-radius: var(--r-lg);
+            padding: var(--space-2xl);
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.3);
+            transition: transform var(--t-normal) var(--ease-out);
+        }
+        
+        .suggest-content:hover {
+            transform: scale(1.01);
+        }
+        
+        .suggest-title {
+            font-size: var(--text-h2);
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .suggest-text {
+            font-size: var(--text-body);
+            opacity: 0.9;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .suggest-btn {
+            display: inline-flex;
+            background: white;
+            color: var(--cat-movement);
+            font-weight: 700;
+            box-shadow: 0 4px 0 0 rgba(0,0,0,0.2);
+        }
+        
+        .suggest-btn:hover {
+            background: var(--ground);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 0 rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .suggest-banner {
+                margin: var(--space-xl) var(--space-base);
+                padding: var(--space-base);
+            }
+            
+            .suggest-content {
+                padding: var(--space-xl);
+            }
+            
+            .suggest-title {
+                font-size: var(--text-h3);
+            }
         }
         
         /* ==========================================================================
@@ -1981,7 +2105,14 @@
         </a>
         <nav class="nav-actions">
             <a href="https://drive.google.com/drive/u/5/folders/1qpHL_wJHSvdcc4bkVEHTI8JnsLmwDl7-" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-icon" title="דרייב אקים" aria-label="פתח את תיקיית דרייב אקים">
-                <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                <svg class="icon-lg" viewBox="0 0 87.3 78" fill="currentColor" aria-hidden="true">
+                    <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z"/>
+                    <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z"/>
+                    <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z"/>
+                    <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z"/>
+                    <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z"/>
+                    <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z"/>
+                </svg>
             </a>
             <button id="songsBtn" class="btn btn-ghost btn-icon" title="שירי מחנה" aria-label="שירי מחנה">
                 <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
@@ -2041,6 +2172,15 @@
             </div>
         </div>
         <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+    
+    <!-- ========== SUGGEST METHOD BANNER ========== -->
+    <section class="suggest-banner">
+        <div class="suggest-content">
+            <h2 class="suggest-title">יש לכם מתודה פצצה? 💣</h2>
+            <p class="suggest-text">נשמח שתחדשו למדריכים ולחניכים עם מתודות חדשות</p>
+            <a href="https://forms.gle/fuMYfQLB7kjCDd2G6" target="_blank" rel="noopener noreferrer" class="btn btn-secondary suggest-btn">הצעת מתודה חדשה</a>
+        </div>
     </section>
     
     <!-- ========== FOOTER ========== -->
@@ -2258,20 +2398,22 @@
     
     <!-- Random Combiner Modal -->
     <div class="modal-backdrop" id="randomBackdrop"></div>
-    <div class="modal" id="randomModal" role="dialog" aria-modal="true" style="max-width:600px">
+    <div class="modal random-modal" id="randomModal" role="dialog" aria-modal="true">
         <div class="modal-header">
             <h2 class="modal-title">🎲 שילוב אקראי</h2>
             <button class="modal-close" id="randomClose" aria-label="סגור">
                 <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
         </div>
-        <div class="modal-body">
+        <div class="modal-body random-body">
             <div class="random-count-toggle">
                 <button class="random-count-btn active" data-count="2">2 מתודות</button>
                 <button class="random-count-btn" data-count="3">3 מתודות</button>
             </div>
             <div class="random-cards" id="randomCards"></div>
-            <button class="btn btn-primary btn-lg" id="randomReroll" style="width:100%">
+        </div>
+        <div class="random-footer">
+            <button class="btn btn-primary btn-lg" id="randomReroll">
                 <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 הגרל מחדש
             </button>
@@ -2434,56 +2576,85 @@
     ];
     
     const circleQuestions = [
-        "מה היה הדבר הכי טוב שקרה לך השבוע?",
-        "אם היית יכול להיות חיה, איזו חיה היית ולמה?",
-        "מה מעלה לך חיוך אוטומטי?",
-        "מה היית משנה בעולם אם יכולת?",
-        "ספר על אדם שהשפיע עליך",
-        "מה החלום הכי גדול שלך?",
-        "מה עושה אותך מיוחד?",
-        "אם היית מקבל כוח-על, מה היה?",
-        "מה הדבר האמיץ שעשית?",
-        "מה מפחיד אותך וכיצד אתה מתמודד?",
-        "ספר על רגע שהיית גאה בעצמך",
-        "מה הדבר הכי חשוב לך בחברות?",
-        "אילו שלוש מילים מתארות אותך?",
-        "מה היית עושה אם זכית במיליון?",
-        "מה השיר שהכי מייצג אותך?",
-        "אם היית ספר, מה היה הכותרת שלך?",
-        "מה עושה יום טוב ליום מושלם?",
-        "מה למדת מכישלון?",
-        "מי הגיבור שלך ולמה?",
-        "מה היית רוצה ללמוד לעשות?",
-        "תאר מקום שבו אתה מרגיש בבית",
-        "מה הדבר הכי מצחיק שקרה לך?",
-        "ספר על מסורת משפחתית שחשובה לך",
-        "מה עוזר לך להירגע?",
-        "אם היית יכול לפגוש כל אחד, מי זה היה?",
-        "מה הדבר שאתה הכי מעריך באחרים?",
-        "תאר את עצמך בעוד 10 שנים",
-        "מה עושה אותך כועס?",
-        "מה הדבר האחרון שגרם לך לצחוק?",
-        "מה היית משנה בעבר אם יכולת?",
-        "מה הדבר שאתה הכי גאה בו?",
-        "איזה עצה תתן לעצמך הצעיר?",
-        "מה עושה חבר טוב?",
-        "ספר על מקום שתמיד רצית לבקר בו",
-        "מה הדבר הכי יקר לך?",
-        "מה מעניק לך אנרגיה?",
-        "אם היית יכול לשנות חוק אחד, מה זה היה?",
-        "מה הדבר הכי קשה שעברת?",
-        "מה מקום הילדות שלך?",
-        "מה עושה אותך שונה מכולם?",
-        "ספר על פעם שעזרת למישהו",
-        "מה הדבר שאתה הכי רוצה להשיג?",
-        "מה עושה משפחה טובה?",
-        "איזה שיעור חיים למדת לאחרונה?",
-        "מה הדבר הכי מפתיע עליך?",
-        "אם היית יכול לשלוט בזמן, מה היית עושה?",
-        "מה הדבר שאתה הכי אוהב בעצמך?",
-        "ספר על מישהו שהשפיע על החיים שלך",
-        "מה היית עושה ביום חופשי מושלם?",
-        "מה הדבר הכי חשוב שלמדת מההורים שלך?"
+        "מה עשית השבוע?",
+        "איזה כוח על היית רוצה שיהיה לך? מה היית עושה איתו?",
+        "מה הספורט האהוב עליך?",
+        "אם היית חייב לאכול מאכל אחד כל החיים, מה היית בוחר?",
+        "איזו תכונה הכי חשובה בעיניך בחבר טוב?",
+        "איזו מחמאה אתה יכול לתת לחבר שיושב לידך/ מישהו אחר במעגל?",
+        "מה אתה מאחל לעצמך?",
+        "מה הדבר שאתה הכי אוהב במועדון?",
+        "איזה דבר חדש למדת לאחרונה?",
+        "איזה תחום היית רוצה להבין בו יותר?",
+        "איזו משימה בבית או בעבודה אתה עושה טוב?",
+        "מה החיה האהובה עליך? למה?",
+        "באיזה מקום בעולם היית רוצה לבקר? למה?",
+        "איזה מקצוע בבית הספר הכי אהבת, ומה מעניין בו?",
+        "איזה דמות מפורסמת הכי היית רוצה לפגוש?",
+        "מה עוזר לך להתרכז כשיש הרבה רעש מסביב?",
+        "מה עוזר לך להירגע כשאתה עצבני?",
+        "איזה שיר נותן לך אנרגיה טובה?",
+        "אם היית חיה, איזה חיה היית, למה?",
+        "מה הסדרה, סרט האהובים עליך? מה אתה אוהב בה?",
+        "איזו פעילות היית רוצה שנעשה במועדון?",
+        "מה מפריע לך שאנשים אחרים עושים?",
+        "ממה אתה מפחד? איך אתה מתמודד עם הפחד?",
+        "האם יש לך חלום שאתה רוצה להגשים?",
+        "תן משפט טוב או עצה טובה ששמעת פעם",
+        "איזה יום בשבוע אתה הכי אוהב, ומה מיוחד בו?",
+        "מה הדבר שאתה הכי מעריך/ אוהב באנשים?",
+        "איזו מטרה קטנה היית רוצה להשיג החודש?",
+        "מה הופך משחק או פעילות למהנים בעיניך?",
+        "איזה נושא בעולם מעניין אותך במיוחד?",
+        "איזה חוק היית מוסיף למועדון כדי שיהיה פה טוב יותר?",
+        "איזה דבר אתה עושה היום טוב יותר מבעבר?",
+        "מה היית רוצה שידעו עליך בקבוצה?",
+        "מה אתה יכול לעשות כדי לגרום למועדון להיות טוב יותר?",
+        "מה גורם לך להרגיש שייכות לקבוצה?",
+        "איזה דבר קטן יכול לשפר למישהו את היום?",
+        "מה היית עושה אם היית מנהל את המועדון?",
+        "מה לדעתך הופך אדם לאדם טוב?",
+        "מה היית רוצה לעשות ביחד עם כל חברי המועדון?",
+        "למה אתה מגיע לאקים?",
+        "ספר על משהו שאתה גאה בו.",
+        "איך לדעתך אפשר להפוך להיות שמח יותר?",
+        "איזה דבר אתה מעריך/ אוהב במישהו אחר?",
+        "איפה אתה גר? עם מי? היית רוצה לגור במקום אחר?",
+        "אם לא היו קוראים לך בשם שלך, איך היית רוצה שיקראו לך?",
+        "מתי בפעם האחרונה עשית משהו בשביל מישהו? מה זה היה?",
+        "חוץ מבמועדון, איפה אתה אוהב להיות?",
+        "מה היית רוצה ללמוד לעשות בלי עזרה, בצורה עצמאית?",
+        "איזה דבר אתה עושה כשאתה רוצה לעודד מישהו?",
+        "מה לדעתך ההבדל בין ביטחון עצמי לבין להשוויץ?",
+        "איזו תכונה היית רוצה לראות יותר אצל אנשים סביבך?",
+        "מה אנשים צריכים לעשות כדי שיהיה יותר נחמד במדינה?",
+        "מהו דבר שאתה מתמיד בו?",
+        "האם אתה מבקש עזרה כשצריך או שאתה עקשן ומנסה לבד?",
+        "מה היית רוצה לנסות בפעם הראשונה?",
+        "מה לדעתך הופך שיחה לשיחה טובה?",
+        "מה אתה עושה כשמישהו לא מסכים איתך?",
+        "ספר לנו על פאדיחה שעשית.",
+        "מה גורם לך להרגיש גאווה?",
+        "האם היית רוצה לעשות עוד דברים במועדון? כמו מה?",
+        "באיזה דבר אתה עוזר בלי שמבקשים ממך?",
+        "איזה נושא חשוב לדעתך לדבר עליו יותר?",
+        "אם היית ראש הממשלה, מה הדבר הראשון שהיית עושה?",
+        "מתי פעם אחרונה שממש התרגשת?",
+        "אם היית מקבל 100 מליון דולר, מה היית עושה?",
+        "אם היית יכול לעבוד בכל עבודה בעולם, במה היית עובד?",
+        "מה הדבר שאתה הכי אוהב באקים?",
+        "מי החבר הכי טוב שלך? למה אתם חברים?",
+        "מה אתה מעדיף? בריכה או ים? למה? מתי היית פעם אחרונה?",
+        "איזה דבר אתה עושה כדי לשמור על מצב רוח טוב?",
+        "על איזה נושא היית רוצה שתהיה פעילות? למה?",
+        "אם היית יכול לבקש שלוש משאלות/ משאלה אחת, מה היית מבקש?",
+        "מה אתה הכי אוהב במדינה?",
+        "ספר על זיכרון טוב שיש לך מאקים.",
+        "אם היית יכול לומר דבר אחד שכל המדינה/ העולם היו שומעים, מה היית אומר?",
+        "ספר על זיכרון טוב שיש לך מהבית ספר.",
+        "מה אתה אוהב בעבודה/ במסגרת שלך?",
+        "מה החג האהוב עליך? למה?",
+        "מי הזמר/ להקה/ שיר שאתה הכי אוהב?"
     ];
     
     // ==========================================================================
@@ -2558,7 +2729,9 @@
         const mainCat = currentDeal.tags[0];
         
         // Setup dealt card content
-        $('dealtCategory').innerHTML = catIcons[mainCat] + ' ' + catNames[mainCat];
+        const catEl = $('dealtCategory');
+        catEl.innerHTML = catIcons[mainCat] + ' ' + catNames[mainCat];
+        catEl.className = 'dealt-card-category cat-' + mainCat;
         $('dealtTitle').textContent = currentDeal.title;
         $('dealtDesc').textContent = currentDeal.desc;
         

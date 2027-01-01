@@ -308,10 +308,13 @@
             letter-spacing: 0.05em;
             padding: var(--space-xs) var(--space-md);
             border-radius: 100px;
-            background: rgba(255,255,255,0.2);
             color: white;
             align-self: flex-start;
             margin-bottom: var(--space-base);
+        }
+        
+        .dealt-card-category.cat-bonding {
+            color: var(--ground);
         }
         
         .dealt-card-title {
@@ -477,9 +480,12 @@
             }
         }
         
-        .logo.enlarged {
+        .logo.enlarged .logo-img {
             transform: scale(2.5);
             transform-origin: top right;
+        }
+        
+        .logo.enlarged {
             z-index: 200;
         }
         
@@ -1119,127 +1125,204 @@
             box-shadow: 0 2px 0 0 rgba(0,0,0,0.2);
         }
         
-        /* ==========================================================================
-           AI MODAL
-           ========================================================================== */
-        
-        .ai-modal {
-            max-width: 640px;
+        /* Detail Modal Split Layout */
+        .detail-modal {
+            max-width: 700px;
+            transition: max-width var(--t-base) var(--ease-out);
         }
         
-        .ai-input-group {
-            margin-bottom: var(--space-lg);
+        .detail-modal.expanded {
+            max-width: 1100px;
         }
         
-        .ai-label {
-            display: block;
-            font-size: var(--text-label);
-            font-weight: 700;
-            margin-bottom: var(--space-sm);
+        .detail-split {
+            display: flex;
         }
         
-        .ai-input {
-            width: 100%;
-            font-family: inherit;
-            font-size: var(--text-body);
-            padding: var(--space-md);
+        .detail-main {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+        }
+        
+        .detail-creativity {
+            width: 380px;
+            border-inline-start: 1px solid var(--ink-faint);
             background: var(--ground-raised);
-            border: 2px solid var(--ink-faint);
+            display: flex;
+            flex-direction: column;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .detail-creativity.hidden {
+            display: none;
+        }
+        
+        .creativity-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--ink-faint);
+            background: var(--ground-card);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .creativity-title {
+            font-size: var(--text-h4);
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .creativity-close {
+            width: 32px;
+            height: 32px;
             border-radius: var(--r-sm);
-            color: var(--ink);
+            border: none;
+            background: var(--ground-raised);
+            color: var(--ink-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             transition: all var(--t-fast) var(--ease-out);
         }
         
-        .ai-input:focus {
-            outline: none;
-            border-color: var(--cat-thinking);
-            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.2);
+        .creativity-close:hover {
+            background: var(--ink-faint);
+            color: var(--ink);
         }
         
-        .ai-tools {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-sm);
-            margin-bottom: var(--space-lg);
-        }
-        
-        .ai-tool {
-            font-family: inherit;
-            font-size: var(--text-micro);
-            font-weight: 700;
-            padding: var(--space-sm) var(--space-md);
-            border-radius: 100px;
-            border: 2px solid var(--ink-faint);
-            background: transparent;
+        .creativity-intro {
+            padding: var(--space-lg);
+            font-size: var(--text-small);
             color: var(--ink-muted);
+            margin: 0;
+        }
+        
+        .creativity-tools {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+            padding: 0 var(--space-lg) var(--space-lg);
+        }
+        
+        .creativity-tool {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            border-radius: var(--r-md);
+            border: 2px solid var(--ink-faint);
+            background: var(--ground-card);
             cursor: pointer;
             transition: all var(--t-fast) var(--ease-out);
         }
         
-        .ai-tool:hover {
-            border-color: var(--cat-thinking);
-            color: var(--cat-thinking);
+        .creativity-tool:hover {
+            border-color: var(--accent);
+            background: var(--ground);
+            transform: translateY(-2px);
         }
         
-        .ai-tool.active {
-            background: var(--cat-thinking);
-            border-color: var(--cat-thinking);
-            color: white;
+        .creativity-tool.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--ground);
         }
         
-        .ai-result {
-            background: var(--ground-raised);
-            border-radius: var(--r-md);
+        .creativity-tool-icon {
+            font-size: 24px;
+        }
+        
+        .creativity-tool-name {
+            font-size: var(--text-small);
+            font-weight: 600;
+        }
+        
+        .creativity-workbench {
             padding: var(--space-lg);
-            margin-top: var(--space-lg);
+            border-top: 1px solid var(--ink-faint);
+            background: var(--ground-card);
+        }
+        
+        .creativity-workbench.hidden {
             display: none;
         }
         
-        .ai-result.visible {
-            display: block;
-            animation: fadeInUp var(--t-normal) var(--ease-bounce);
-        }
-        
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .ai-result-title {
-            font-size: var(--text-label);
-            font-weight: 700;
-            margin-bottom: var(--space-md);
-            color: var(--cat-thinking);
-        }
-        
-        .ai-result-text {
-            font-size: var(--text-body);
-            line-height: 1.8;
-            white-space: pre-wrap;
-        }
-        
-        .ai-loading {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: var(--space-xl);
-        }
-        
-        .ai-loading.visible {
+        .workbench-header {
             display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
         }
         
-        .ai-spinner {
-            width: 32px;
-            height: 32px;
-            border: 3px solid var(--ink-faint);
-            border-top-color: var(--cat-thinking);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+        .workbench-icon {
+            font-size: 24px;
         }
         
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        .workbench-name {
+            font-size: var(--text-h4);
+            font-weight: 700;
+        }
+        
+        .workbench-formula {
+            font-size: var(--text-small);
+            color: var(--ink);
+            margin: 0 0 var(--space-md);
+            line-height: 1.6;
+        }
+        
+        .workbench-prompt {
+            font-size: var(--text-small);
+            color: var(--accent);
+            font-style: italic;
+            margin: 0 0 var(--space-lg);
+            padding: var(--space-md);
+            background: var(--ground-raised);
+            border-radius: var(--r-sm);
+            border-inline-start: 3px solid var(--accent);
+        }
+        
+        .workbench-input {
+            width: 100%;
+            padding: var(--space-md);
+            border: 2px solid var(--ink-faint);
+            border-radius: var(--r-sm);
+            font-family: inherit;
+            font-size: var(--text-small);
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: var(--space-md);
+            background: var(--ground);
+            color: var(--ink);
+        }
+        
+        .workbench-input:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+        
+        /* Mobile: Stack creativity panel below */
+        @media (max-width: 768px) {
+            .detail-modal.expanded {
+                max-width: 100%;
+            }
+            
+            .detail-split {
+                flex-direction: column;
+            }
+            
+            .detail-creativity {
+                width: 100%;
+                border-inline-start: none;
+                border-top: 1px solid var(--ink-faint);
+                max-height: 50vh;
+            }
         }
         
         /* ==========================================================================
@@ -1289,9 +1372,47 @@
             color: var(--cat-bonding);
         }
         
-        .song-title {
+        .song-info {
             flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        
+        .song-title {
             font-weight: 600;
+        }
+        
+        .song-year {
+            font-size: var(--text-micro);
+            color: var(--ink-muted);
+        }
+        
+        .song-item.playing .song-year {
+            color: rgba(0, 0, 0, 0.6);
+        }
+        
+        .song-download {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--r-sm);
+            background: var(--ground-card);
+            color: var(--ink-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all var(--t-fast) var(--ease-out);
+        }
+        
+        .song-download:hover {
+            background: var(--accent);
+            color: var(--ground);
+        }
+        
+        .song-item.playing .song-download {
+            background: var(--ground);
+            color: var(--cat-bonding);
         }
         
         /* ==========================================================================
@@ -1489,6 +1610,36 @@
             .random-cards {
                 grid-template-columns: 1fr;
             }
+        }
+        
+        .random-count-toggle {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .random-count-btn {
+            padding: var(--space-sm) var(--space-lg);
+            border: 2px solid var(--ink-faint);
+            border-radius: var(--r-pill);
+            background: var(--ground-card);
+            color: var(--ink-muted);
+            font-weight: 600;
+            font-size: var(--text-small);
+            cursor: pointer;
+            transition: all var(--t-fast) var(--ease-out);
+        }
+        
+        .random-count-btn:hover {
+            border-color: var(--accent);
+            color: var(--ink);
+        }
+        
+        .random-count-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--ground);
         }
         
         .random-card {
@@ -1829,6 +1980,9 @@
             <span class="logo-text">ספריית מתודות</span>
         </a>
         <nav class="nav-actions">
+            <a href="https://drive.google.com/drive/u/5/folders/1qpHL_wJHSvdcc4bkVEHTI8JnsLmwDl7-" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-icon" title="דרייב אקים" aria-label="פתח את תיקיית דרייב אקים">
+                <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+            </a>
             <button id="songsBtn" class="btn btn-ghost btn-icon" title="שירי מחנה" aria-label="שירי מחנה">
                 <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
             </button>
@@ -1902,93 +2056,74 @@
     
     <!-- ========== MODALS ========== -->
     
-    <!-- Detail Modal -->
+    <!-- Detail Modal with Split Panel for Creativity Tools -->
     <div class="modal-backdrop" id="detailBackdrop"></div>
-    <div class="modal" id="detailModal" role="dialog" aria-modal="true" style="max-width:700px">
-        <div class="detail-strip" id="detailStrip"></div>
-        <div class="detail-header">
-            <div class="detail-icon" id="detailIcon"></div>
-            <div class="detail-info">
-                <h2 class="detail-title" id="detailTitle"></h2>
-                <div class="detail-tags" id="detailTags"></div>
-            </div>
-            <button class="modal-close detail-close" id="detailClose" aria-label="סגור">
-                <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-        </div>
-        <div class="modal-body">
-            <div class="detail-content">
-                <div class="detail-section">
-                    <div class="detail-section-title">תיאור</div>
-                    <p class="detail-text" id="detailDesc"></p>
+    <div class="modal detail-modal" id="detailModal" role="dialog" aria-modal="true">
+        <div class="detail-split">
+            <!-- Left Panel: Activity Details -->
+            <div class="detail-main">
+                <div class="detail-strip" id="detailStrip"></div>
+                <div class="detail-header">
+                    <div class="detail-icon" id="detailIcon"></div>
+                    <div class="detail-info">
+                        <h2 class="detail-title" id="detailTitle"></h2>
+                        <div class="detail-tags" id="detailTags"></div>
+                    </div>
+                    <button class="modal-close detail-close" id="detailClose" aria-label="סגור">
+                        <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
-                <div class="detail-section">
-                    <div class="detail-section-title">דוגמה</div>
-                    <div class="detail-example" id="detailExample"></div>
+                <div class="modal-body">
+                    <div class="detail-content">
+                        <div class="detail-section">
+                            <div class="detail-section-title">תיאור</div>
+                            <p class="detail-text" id="detailDesc"></p>
+                        </div>
+                        <div class="detail-section">
+                            <div class="detail-section-title">דוגמה</div>
+                            <div class="detail-example" id="detailExample"></div>
+                        </div>
+                        <div class="detail-section">
+                            <div class="detail-section-title">רכיבים</div>
+                            <div class="detail-components" id="detailComponents"></div>
+                        </div>
+                    </div>
                 </div>
-                <div class="detail-section">
-                    <div class="detail-section-title">רכיבים</div>
-                    <div class="detail-components" id="detailComponents"></div>
-                </div>
-            </div>
-        </div>
-        <div class="detail-actions">
-            <button class="btn btn-secondary" id="detailAddSession">
-                <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                הוסף לפעילות
-            </button>
-            <button class="detail-btn-ai" id="detailAI">
-                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-                פירוק + יצירתיות AI
-            </button>
-        </div>
-    </div>
-    
-    <!-- AI Modal -->
-    <div class="modal-backdrop" id="aiBackdrop"></div>
-    <div class="modal ai-modal" id="aiModal" role="dialog" aria-modal="true">
-        <div class="modal-header">
-            <h2 class="modal-title">
-                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-                פירוק + יצירתיות
-            </h2>
-            <button class="modal-close" id="aiClose" aria-label="סגור">
-                <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-        </div>
-        <div class="modal-body">
-            <div class="ai-input-group">
-                <label class="ai-label">המתודה: <span id="aiMethodName"></span></label>
-            </div>
-            <div class="ai-input-group">
-                <label class="ai-label" for="aiTopic">הנושא שלך:</label>
-                <input type="text" id="aiTopic" class="ai-input" placeholder="למשל: יום הזיכרון, בריאות, חברות...">
-            </div>
-            <div class="ai-input-group">
-                <label class="ai-label">כלי חשיבה (SCAMPER):</label>
-                <div class="ai-tools" id="aiTools">
-                    <button class="ai-tool" data-tool="substitute">החלפה</button>
-                    <button class="ai-tool" data-tool="combine">שילוב</button>
-                    <button class="ai-tool" data-tool="adapt">התאמה</button>
-                    <button class="ai-tool" data-tool="modify">שינוי</button>
-                    <button class="ai-tool" data-tool="eliminate">הסרה</button>
-                    <button class="ai-tool" data-tool="reverse">היפוך</button>
+                <div class="detail-actions">
+                    <button class="btn btn-secondary" id="detailAddSession">
+                        <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        הוסף לפעילות
+                    </button>
+                    <button class="detail-btn-ai" id="detailAI">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        כלי יצירתיות
+                    </button>
                 </div>
             </div>
-            <button class="btn btn-primary btn-lg" id="aiGenerate" style="width:100%">
-                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                צור רעיון
-            </button>
-            <div class="ai-loading" id="aiLoading">
-                <div class="ai-spinner"></div>
-            </div>
-            <div class="ai-result" id="aiResult">
-                <div class="ai-result-title" id="aiResultTitle"></div>
-                <div class="ai-result-text" id="aiResultText"></div>
-                <button class="btn btn-secondary" id="aiAddSession" style="width:100%;margin-top:var(--space-md)">
-                    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    הוסף לפעילות
-                </button>
+            
+            <!-- Right Panel: Creativity Tools (hidden by default) -->
+            <div class="detail-creativity hidden" id="detailCreativity">
+                <div class="creativity-header">
+                    <h3 class="creativity-title">💡 כלי חשיבה יצירתית</h3>
+                    <button class="creativity-close" id="creativityClose" aria-label="סגור כלים">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <p class="creativity-intro">בחרו כלי חשיבה כדי ליצור רעיונות חדשים מהרכיבים:</p>
+                <div class="creativity-tools" id="creativityTools"></div>
+                <div class="creativity-workbench hidden" id="creativityWorkbench">
+                    <div class="workbench-header">
+                        <span class="workbench-icon" id="workbenchIcon"></span>
+                        <span class="workbench-name" id="workbenchName"></span>
+                    </div>
+                    <p class="workbench-formula" id="workbenchFormula"></p>
+                    <p class="workbench-prompt" id="workbenchPrompt"></p>
+                    <textarea class="workbench-input" id="workbenchInput" rows="3" placeholder="הקלד את הרעיון שלך כאן..."></textarea>
+                    <button class="btn btn-primary" id="workbenchSave">
+                        <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        שמור לפעילות
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -2131,6 +2266,10 @@
             </button>
         </div>
         <div class="modal-body">
+            <div class="random-count-toggle">
+                <button class="random-count-btn active" data-count="2">2 מתודות</button>
+                <button class="random-count-btn" data-count="3">3 מתודות</button>
+            </div>
             <div class="random-cards" id="randomCards"></div>
             <button class="btn btn-primary btn-lg" id="randomReroll" style="width:100%">
                 <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
@@ -2247,6 +2386,17 @@
         { title: "מכתב תודה", tags: ["bonding", "creative"], desc: "כותבים מכתב תודה קצר למישהו ומשתפים.", ex: "מכתב תודה להורה, לחבר, למורה על משהו ספציפי.", components: "1. בחירת נמען.\n2. כתיבה אישית.\n3. שיתוף (אופציונלי).\n4. אפשרות למסור באמת." }
     ];
     
+    const creativityTools = [
+        { id: 'substitute', name: 'החלפה', icon: '🔀', formula: 'בחר את אחד הרכיבים למעלה והחלף אותו ברכיב אחר לגמרי (חומר, חוק, דמות או חפץ).', prompt: 'מה יקרה אם נוותר על הרכיב הזה ובמקומו נשתמש במשהו שונה? איך הפעילות תתנהל?' },
+        { id: 'combine', name: 'שילוב', icon: '🔗', formula: 'חבר בין שני רכיבים קיימים, או שלב בפעילות אלמנט מעולם תוכן אחר.', prompt: 'איך ייראה השילוב שלהם יחד? האם זה יוצר חוויה או דינמיקה חדשה?' },
+        { id: 'adapt', name: 'התאמה', icon: '💡', formula: 'התאם את הפעילות למטרה שונה (לנושא הערב או לסביבת "המועדון"), או קח השראה מעולם אחר והתאם אליו רכיב.', prompt: 'איך נשנה את החוקים או הרכיבים כדי שהפעילות תתאים בול לסביבה או למטרה החדשה?' },
+        { id: 'modify', name: 'הקצנה', icon: '🔍', formula: 'בחר רכיב והגזם אותו בטירוף (ענק/מזערי, מהיר מאוד/איטי מאוד, חשוב/שולי).', prompt: 'איך הפעילות תרגיש אם הרכיב הזה יוכפל פי 100 בגודלו, או יהפוך למוקד המרכזי?' },
+        { id: 'eliminate', name: 'החסרה', icon: '🗑️', formula: 'בחר את אחד הרכיבים (אפשר גם את הרכיב שנראה הכי "הכרחי") - וזרוק אותו לפח!', prompt: 'איך נפעל עכשיו בלעדיו? מה ישתנה בדינמיקה כדי להתגבר על החלל שהוא השאיר?' },
+        { id: 'reverse', name: 'היפוך', icon: '🙃', formula: 'הפוך את החוקים, את סדר הפעולות, או את תפקידי המשתתפים בפעילות.', prompt: 'מה קורה כשעושים בדיוק את ההיפך מההיגיון הרגיל? מי מרוויח או מוביל עכשיו?' },
+        { id: 'multiply', name: 'הכפלה', icon: '✖️', formula: 'שכפל רכיב שכבר קיים, אבל תן לעותק שלו תפקיד שונה לחלוטין מהמקור.', prompt: 'איזה תפקיד חדש (ואולי מוזר) תיתן לעותק הנוסף שהכנסת לפעילות?' },
+        { id: 'divide', name: 'חלוקה', icon: '➗', formula: 'בחר רכיב פנימי (חוק, שלב, תפקיד או לוח) ופרק אותו לחלקים קטנים. פזר את החלקים מחדש במרחב, בזמן, במבנה או במשמעות.', prompt: 'איך זה ישפיע על הדינמיקה אם הרכיב לא יהיה שלם אחד, אלא מפוזר לאורך הפעולה או במרחב החדר?' }
+    ];
+    
     const catNames = {
         movement: 'תנועה',
         bonding: 'קשר',
@@ -2266,21 +2416,21 @@
     };
     
     const songsData = [
-        { title: "שיר הבוקר", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
-        { title: "יחד ננצח", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
-        { title: "אנחנו הכוח", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
-        { title: "שיר הקיץ", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
-        { title: "חברים לתמיד", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" },
-        { title: "אופטימי", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" },
-        { title: "קפה ועוגה", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
-        { title: "על הדרך", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" },
-        { title: "שמש של בוקר", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
-        { title: "הרגע הזה", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" },
-        { title: "עוד יום יפה", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3" },
-        { title: "מסיבה", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" },
-        { title: "אווטאר", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3" },
-        { title: "אהבה גדולה", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3" },
-        { title: "הלילה", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" }
+        { year: "מחנה קיץ 2026", title: "אווטאר", url: "KfarSongs/אווטאר.mp3" },
+        { year: "מחנה קיץ 2025", title: "נכנסים למסך", url: "KfarSongs/נכנסים למסך.mp3" },
+        { year: "מחנה קיץ 2024", title: "המערב הפרוע", url: "KfarSongs/המערב הפרוע.mp3" },
+        { year: "מחנה קיץ 2023", title: "אי בודד", url: "KfarSongs/אי בודד.mp3" },
+        { year: "מחנה קיץ 2022", title: "מצילים את העולם", url: "KfarSongs/מצילים את העולם.mp3" },
+        { year: "מחנה קיץ 2021", title: "בלשים", url: "KfarSongs/בלשים.mp3" },
+        { year: "מחנה קיץ 2019", title: "מחזות זמר", url: "KfarSongs/מחזות זמר.mp3" },
+        { year: "מחנה קיץ 2018", title: "נוסעים בזמן", url: "KfarSongs/נוסעים בזמן.mp3" },
+        { year: "מחנה קיץ 2017", title: "עדות ושורשים", url: "KfarSongs/עדות ושורשים.mp3" },
+        { year: "מחנה קיץ 2016", title: "בונים מדינה", url: "KfarSongs/בונים מדינה.mp3" },
+        { year: "מחנה קיץ 2015", title: "מיתולוגיה יוונית", url: "KfarSongs/מיתולוגיה יוונית.mp3" },
+        { year: "מחנה קיץ 2014", title: "ארץ לעולם לא", url: "KfarSongs/ארץ לעולם לא.mp3" },
+        { year: "מחנה קיץ 2013", title: "סיפורי תנך", url: "KfarSongs/סיפורי תנ_ך.mp3" },
+        { year: "מחנה קיץ 2012", title: "מוזיקה", url: "KfarSongs/מוזיקה.mp3" },
+        { year: "מחנה קיץ 2011", title: "אגדות", url: "KfarSongs/אגדות.mp3" }
     ];
     
     const circleQuestions = [
@@ -2591,82 +2741,94 @@
         
         $('detailAI').addEventListener('click', () => {
             if (currentMethod) {
-                closeModal('detail');
-                $('aiMethodName').textContent = currentMethod.title;
-                $('aiTopic').value = '';
-                $('aiResult').classList.remove('visible');
-                $$('.ai-tool').forEach(t => t.classList.remove('active'));
-                currentTool = null;
-                openModal('ai');
+                toggleCreativityPanel();
             }
         });
+        
+        // Creativity panel close button
+        $('creativityClose').addEventListener('click', () => {
+            toggleCreativityPanel(false);
+        });
+        
+        // Initialize creativity tools grid
+        initCreativityTools();
     }
     
-    // ==========================================================================
-    // AI Modal
-    // ==========================================================================
-    
-    function setupAIModal() {
-        setupModalClose('ai');
+    function toggleCreativityPanel(show) {
+        const panel = $('detailCreativity');
+        const modal = $('detailModal');
+        const btn = $('detailAI');
         
-        $$('.ai-tool').forEach(btn => {
+        if (typeof show === 'undefined') {
+            show = panel.classList.contains('hidden');
+        }
+        
+        if (show) {
+            panel.classList.remove('hidden');
+            modal.classList.add('expanded');
+            btn.innerHTML = `
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                סגור כלים
+            `;
+        } else {
+            panel.classList.add('hidden');
+            modal.classList.remove('expanded');
+            btn.innerHTML = `
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                כלי יצירתיות
+            `;
+            // Reset workbench
+            $('creativityWorkbench').classList.add('hidden');
+            $$('.creativity-tool').forEach(t => t.classList.remove('active'));
+        }
+    }
+    
+    function initCreativityTools() {
+        const container = $('creativityTools');
+        container.innerHTML = creativityTools.map(tool => `
+            <button class="creativity-tool" data-tool="${tool.id}">
+                <span class="creativity-tool-icon">${tool.icon}</span>
+                <span class="creativity-tool-name">${tool.name}</span>
+            </button>
+        `).join('');
+        
+        $$('.creativity-tool').forEach(btn => {
             btn.addEventListener('click', () => {
-                $$('.ai-tool').forEach(t => t.classList.remove('active'));
+                $$('.creativity-tool').forEach(t => t.classList.remove('active'));
                 btn.classList.add('active');
-                currentTool = { name: btn.textContent, type: btn.dataset.tool };
+                
+                const toolId = btn.dataset.tool;
+                const tool = creativityTools.find(t => t.id === toolId);
+                if (tool) {
+                    showWorkbench(tool);
+                }
             });
         });
         
-        $('aiGenerate').addEventListener('click', generateAI);
-        
-        $('aiAddSession').addEventListener('click', () => {
-            const text = $('aiResultText').textContent;
+        // Workbench save button
+        $('workbenchSave').addEventListener('click', () => {
+            const text = $('workbenchInput').value.trim();
             if (text && currentMethod) {
                 const title = '[יצירתיות] ' + currentMethod.title;
-                sessionItems.set(title, { title, desc: text.substring(0, 200) + '...' });
+                sessionItems.set(title, { title, desc: text.substring(0, 200) + (text.length > 200 ? '...' : '') });
                 updateSessionBadge();
                 showToast('נוסף לפעילות!');
+                $('workbenchInput').value = '';
             }
         });
     }
     
-    async function generateAI() {
-        if (!currentMethod) return;
-        
-        const topic = $('aiTopic').value.trim();
-        if (!topic) {
-            showToast('נא להזין נושא');
-            return;
-        }
-        
-        $('aiLoading').classList.add('visible');
-        $('aiResult').classList.remove('visible');
-        
-        try {
-            const toolName = currentTool ? currentTool.name : 'שילוב';
-            const prompt = `פרק את המתודה "${currentMethod.title}" לרכיבים בסיסיים והצע רעיון יצירתי חדש בנושא "${topic}" באמצעות כלי החשיבה "${toolName}". המתודה המקורית: ${currentMethod.desc}. הסבר: ${currentMethod.components}`;
-            
-            const res = await fetch('/.netlify/functions/breakdown', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ prompt })
-            });
-            
-            if (!res.ok) throw new Error('API error');
-            
-            const data = await res.json();
-            $('aiResultTitle').textContent = `רעיון: ${currentMethod.title} + ${topic}`;
-            $('aiResultText').textContent = data.result || data.text || 'לא התקבלה תשובה';
-            $('aiResult').classList.add('visible');
-        } catch (err) {
-            $('aiResultTitle').textContent = 'שגיאה';
-            $('aiResultText').textContent = 'לא הצלחנו להתחבר ל-AI. נסו שוב מאוחר יותר.';
-            $('aiResult').classList.add('visible');
-        } finally {
-            $('aiLoading').classList.remove('visible');
-        }
+    function showWorkbench(tool) {
+        $('workbenchIcon').textContent = tool.icon;
+        $('workbenchName').textContent = tool.name;
+        $('workbenchFormula').textContent = tool.formula;
+        $('workbenchPrompt').textContent = tool.prompt;
+        $('workbenchInput').value = '';
+        $('creativityWorkbench').classList.remove('hidden');
+        $('workbenchInput').focus();
     }
     
+    // ==========================================================================
     // ==========================================================================
     // Filters & Search
     // ==========================================================================
@@ -2800,12 +2962,22 @@
                     <svg class="icon-sm play-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
                     <svg class="icon-sm pause-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6"/></svg>
                 </div>
-                <span class="song-title">${song.title}</span>
+                <div class="song-info">
+                    <span class="song-title">${song.title}</span>
+                    <span class="song-year">${song.year}</span>
+                </div>
+                <a href="${song.url}" download class="song-download" title="הורד שיר" aria-label="הורד ${song.title}">
+                    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                </a>
             </div>
         `).join('');
         
         $$('.song-item').forEach(item => {
-            item.addEventListener('click', () => playSong(parseInt(item.dataset.index)));
+            item.addEventListener('click', (e) => {
+                if (!e.target.closest('.song-download')) {
+                    playSong(parseInt(item.dataset.index));
+                }
+            });
         });
     }
     
@@ -2894,9 +3066,14 @@
     // Random Combiner
     // ==========================================================================
     
+    let randomCount = 2; // Default to 2 methods
+    
     function setupRandom() {
         $('randomBtn').addEventListener('click', () => {
+            randomCount = 2;
             randomLocks = [false, false, false];
+            randomSelection = [null, null, null];
+            updateCountToggle();
             rollRandom();
             openModal('random');
         });
@@ -2904,20 +3081,52 @@
         setupModalClose('random');
         
         $('randomReroll').addEventListener('click', rollRandom);
+        
+        // Count toggle buttons
+        $$('.random-count-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const newCount = parseInt(btn.dataset.count);
+                if (newCount !== randomCount) {
+                    randomCount = newCount;
+                    // Reset locks for slots that no longer exist
+                    if (randomCount === 2) {
+                        randomLocks[2] = false;
+                        randomSelection[2] = null;
+                    }
+                    updateCountToggle();
+                    rollRandom();
+                }
+            });
+        });
+    }
+    
+    function updateCountToggle() {
+        $$('.random-count-btn').forEach(btn => {
+            const count = parseInt(btn.dataset.count);
+            btn.classList.toggle('active', count === randomCount);
+        });
     }
     
     function rollRandom() {
-        const cats = Object.keys(catNames);
-        randomSelection = [];
-        
-        for (let i = 0; i < 3; i++) {
+        // Only randomize slots that are NOT locked
+        // Preserve locked methods in their positions
+        for (let i = 0; i < randomCount; i++) {
             if (!randomLocks[i]) {
-                const catMethods = methodsData.filter(m => !randomSelection.includes(m));
-                randomSelection[i] = catMethods[Math.floor(Math.random() * catMethods.length)];
+                // Get methods not already selected (to avoid duplicates)
+                const usedMethods = randomSelection.filter((m, idx) => m !== null && idx !== i);
+                const availableMethods = methodsData.filter(m => !usedMethods.includes(m));
+                randomSelection[i] = availableMethods[Math.floor(Math.random() * availableMethods.length)];
             }
         }
         
-        $('randomCards').innerHTML = randomSelection.map((m, i) => {
+        renderRandomCards();
+    }
+    
+    function renderRandomCards() {
+        const activeSelection = randomSelection.slice(0, randomCount).filter(m => m !== null);
+        
+        $('randomCards').innerHTML = randomSelection.slice(0, randomCount).map((m, i) => {
+            if (!m) return '';
             const mainCat = getMainCategory(m.tags);
             return `
                 <div class="random-card ${randomLocks[i] ? 'locked' : ''}" data-index="${i}">
@@ -2934,7 +3143,7 @@
                 e.stopPropagation();
                 const idx = parseInt(lock.dataset.index);
                 randomLocks[idx] = !randomLocks[idx];
-                rollRandom();
+                renderRandomCards(); // Just re-render, don't re-roll
             });
         });
         
@@ -3022,7 +3231,6 @@
         setupDealZone();
         setupFilters();
         setupDetailModal();
-        setupAIModal();
         setupSession();
         setupSongs();
         setupCircle();

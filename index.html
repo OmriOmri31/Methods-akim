@@ -3232,8 +3232,12 @@
         activeModal = name;
         modal.setAttribute('role', 'dialog');
         modal.setAttribute('aria-modal', 'true');
-        const focusables = getFocusable(modal);
-        (focusables[0] || modal).focus({ preventScroll: true });
+        if (!modal.hasAttribute('tabindex')) modal.setAttribute('tabindex', '-1');
+        requestAnimationFrame(() => {
+            const focusables = getFocusable(modal);
+            const target = focusables.find(el => el.id && /Close$/.test(el.id)) || focusables[0] || modal;
+            try { target.focus({ preventScroll: true }); } catch (_) {}
+        });
     }
     
     function closeModal(name) {

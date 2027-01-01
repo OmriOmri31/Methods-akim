@@ -1745,9 +1745,11 @@
         .random-lock {
             margin-top: var(--space-sm);
             font-size: var(--text-micro);
-            color: var(--accent);
+            color: var(--ink);
+            font-weight: 700;
             cursor: pointer;
         }
+        .light .random-lock { color: var(--text-on-light-accent); }
         
         /* ==========================================================================
            TUTORIAL
@@ -2546,9 +2548,10 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
         
-        .workbench-prompt { color: var(--text-on-light-accent); }
+        .workbench-prompt { color: var(--ink); }
         .light .workbench-prompt { color: var(--text-on-light-accent); }
-        .random-lock { color: var(--text-on-light-accent); }
+        .random-lock { color: var(--ink); font-weight: 700; }
+        .light .random-lock { color: var(--text-on-light-accent); }
         
         body.modal-open .bottom-action-bar,
         body.modal-open .session-fab,

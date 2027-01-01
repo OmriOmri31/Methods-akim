@@ -3216,7 +3216,13 @@
     
     function getFocusable(container) {
         return [...container.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])')]
-            .filter(el => !el.hasAttribute('disabled') && el.offsetParent !== null);
+            .filter(el => {
+                if (el.hasAttribute('disabled') || el.getAttribute('aria-hidden') === 'true') return false;
+                const cs = window.getComputedStyle(el);
+                if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+                const r = el.getBoundingClientRect();
+                return r.width > 0 && r.height > 0;
+            });
     }
     
     function openModal(name, opener) {
